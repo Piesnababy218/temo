@@ -34,15 +34,16 @@ void main(){
     await tester.tap(find.text('Dodaj pytanie'));await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField).at(0),'Czym jest Mars?');
     for(var i=0;i<4;i++){
-      final field=find.byType(TextFormField).at(i+1);
-      await tester.ensureVisible(field);
+      final label = 'Odpowiedź ${String.fromCharCode(65+i)}';
+      final field=find.byWidgetPredicate((w) => w is TextField && w.decoration?.labelText == label);
+      await tester.scrollUntilVisible(field, 180, scrollable: find.byType(Scrollable).first);
       await tester.enterText(field,['Planetą','Gwiazdą','Kometą','Galaktyką'][i]);
     }
     tester.testTextInput.hide();
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byType(ChoiceChip).first);
+    await tester.scrollUntilVisible(find.byType(ChoiceChip).first, 180, scrollable: find.byType(Scrollable).first);
     await tester.tap(find.byType(ChoiceChip).first);
-    await tester.ensureVisible(find.text('Zapisz pytanie'));
+    await tester.scrollUntilVisible(find.text('Zapisz pytanie'), 180, scrollable: find.byType(Scrollable).first);
     await tester.tap(find.text('Zapisz pytanie'));await tester.pumpAndSettle();
     expect(find.text('Czym jest Mars?'),findsOneWidget);
     expect(await store.countOwn(),1);
