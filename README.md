@@ -6,13 +6,16 @@ makietami dołączonymi w `docs/`.
 
 ## Stan tej wersji
 
-Kod pierwszej wersji jest przygotowany. Sprawdzono składnię plików Dart,
-konfigurację XML/YAML oraz aktualną odpowiedź publicznego API NASA.
-**Nie potwierdzono jeszcze kompilacji, analizy Fluttera ani przejścia testów.**
-Środowisko przygotowania nie uruchamia maszyny wirtualnej Dart
-(`Failed to retrieve stack bounds`). Nie dołączono niezweryfikowanego APK.
-Workflow GitHub Actions uruchamia analizę i testy przed budowaniem instalatora.
-Po pierwszym udanym uruchomieniu CI należy zachować wygenerowany `pubspec.lock`.
+Pierwsza wersja została zbudowana na GitHub Actions.
+Analiza Fluttera zakończyła się powodzeniem (dwie wskazówki stylu),
+wszystkie 22 testy przeszły i powstał instalator APK debug.
+[Sprawdzony build](https://github.com/Piesnababy218/temo/actions/runs/42206475905)
+udostępnia artefakt **KosmoQuiz-Android**.
+
+APK służy do demonstracji i zaliczenia. Pozostaje ręczne sprawdzenie aplikacji
+na fizycznym telefonie, szczególnie czułości potrząśnięcia.
+Test interfejsu korzysta z kontrolowanego repozytorium; rzeczywisty SQLite
+ma osobne testy CRUD, stronicowania i trwałości danych.
 
 ## Co jest w kodzie
 
@@ -67,33 +70,23 @@ skonfigurować własny klucz podpisujący w sekretach GitHub.
 
 ## GitHub i CI/CD
 
-Repozytorium zdalne nie zostało jeszcze utworzone. Zawartość tego folderu
-powinna trafić do głównego katalogu repozytorium (bez dodatkowego folderu nadrzędnego).
-Workflow znajduje się w `.github/workflows/android.yml`.
+Repozytorium: https://github.com/Piesnababy218/temo
 
-Po połączeniu GitHuba można opublikować kod i uruchomić workflow.
-Ręcznie: utwórz puste repozytorium i w katalogu projektu wykonaj:
+Workflow znajduje się w `.github/workflows/android.yml`. Pull requesty
+uruchamiają analizę, testy i build. Zmiany na `main` i tagi `v*`
+również uruchamiają pipeline. W zakładce **Actions** wybierz udany przebieg
+i pobierz artefakt **KosmoQuiz-Android**. Po rozpakowaniu otrzymasz
+`app-debug.apk`. Artefakt APK jest przechowywany przez 14 dni.
 
-```sh
-git init
-git add .
-git commit -m "Pierwsza wersja KosmoQuiz"
-git branch -M main
-git remote add origin ADRES_TWOJEGO_REPOZYTORIUM
-git push -u origin main
-```
-
-W zakładce **Actions** poczekaj na zielony wynik i pobierz artefakt
-**KosmoQuiz-Android**. Można też uruchomić workflow ręcznie przez **Run workflow**.
-Wysyłanie tagu tworzy wydanie dopiero po udanych testach i buildzie:
+Tag wersji publikuje APK w GitHub Releases dopiero po udanych testach i buildzie:
 
 ```sh
 git tag v1.0.0
 git push origin v1.0.0
 ```
 
-GitHub Actions potrzebuje uprawnień zapisu do zawartości tylko w zadaniu
-publikowania wydania; pozostałe zadanie ma dostęp wyłącznie do odczytu.
+Zadanie publikowania wydania ma uprawnienia zapisu do zawartości;
+zadanie testów i budowania ma tylko dostęp do odczytu.
 
 ## Struktura
 
