@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "413653905384",
+    "project_id": "kosmoquiz",
+    "storage_bucket": "kosmoquiz.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:413653905384:android:1554bc0215e9d706013e5d",
+        "android_client_info": {
+          "package_name": "pl.edu.kosmoquiz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtgFQbwSXdNbw4K5BpiqaYgFTzar0qov4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

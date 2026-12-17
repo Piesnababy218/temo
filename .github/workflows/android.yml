@@ -1,13 +1,10 @@
 name: Android - testy i APK
 on:
   push:
-    branches: ['main']
+    branches: ['**']
     tags: ['v*']
   pull_request:
   workflow_dispatch:
-concurrency:
-  group: android-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -21,10 +18,6 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
-        with:
-          packages: platform-tools
-          cmdline-tools-version: 16111833
-          log-accepted-android-sdk-licenses: false
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.47.9'
@@ -35,7 +28,7 @@ jobs:
       - name: Static analysis
         run: flutter analyze --no-fatal-infos
       - name: Unit and database tests
-        run: flutter test --coverage --timeout 2m
+        run: flutter test --coverage
       - name: Build APK for classroom testing
         run: flutter build apk --debug
       - uses: actions/upload-artifact@v4

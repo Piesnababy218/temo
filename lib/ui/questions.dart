@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../state/app_state.dart';
 import '../data/question_store.dart';
 import '../domain/question.dart';
 import 'shared.dart';
@@ -19,7 +21,10 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
     try{
       final count=await widget.store.countOwn();
       final rows=await widget.store.listOwn(offset:items.length);
-      if(mounted)setState((){total=count;items.addAll(rows);loading=false;});
+      if(mounted){
+        context.read<AppState>().setOwnQuestionCount(count);
+        setState((){total=count;items.addAll(rows);loading=false;});
+      }
     }catch(_){if(mounted)setState((){loading=false;failed=true;});}
   }
   Future<void> _edit([Question? q]) async {

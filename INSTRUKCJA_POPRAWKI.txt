@@ -1,0 +1,14 @@
+KOSMOQUIZ — POPRAWKA WYNIKU I DODAWANIA PYTAŃ
+=============================================
+
+1. Zatrzymaj Flutter w Android Studio.
+2. Wypakuj CAŁĄ zawartość tego ZIP-a do istniejącego folderu projektu
+   (tego samego, w którym masz plik pubspec.yaml).
+3. Zastąp pliki lib/main.dart oraz lib/state/app_state.dart.
+4. NIE NADPISUJ lib/firebase_options.dart ani konfiguracji Android/Firebase.
+5. Uruchom ponownie flutter run.
+6. Sprawdź przycisk "Zobacz wynik" oraz listę "Moje pytania".
+
+Co było źle: Provider był umieszczony pod Navigatorem. Nowe ekrany nie
+widziały AppState i wyrzucały ProviderNotFoundException.
+Naprawa: Provider jest teraz nad MaterialApp, więc działa na każdym ekranie.

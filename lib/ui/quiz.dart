@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sensors_plus/sensors_plus.dart';
+import 'package:provider/provider.dart';
+import '../state/app_state.dart';
 import '../data/question_store.dart';
 import '../domain/quiz_session.dart';
 import '../domain/shake_detector.dart';
@@ -66,7 +68,10 @@ class _QuizScreenState extends State<QuizScreen> with WidgetsBindingObserver {
     if(s==null || leaving || !active || !s.next())return;
     detector.disarm();
     HapticFeedback.lightImpact();
-    if(s.finished)_stopSensor();
+    if(s.finished){
+      _stopSensor();
+      context.read<AppState>().recordQuizResult(s.score);
+    }
     setState((){});
   }
   Future<void> _exit() async {
